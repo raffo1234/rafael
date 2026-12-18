@@ -38,7 +38,7 @@ const nixieOneFontFace = `@font-face{font-family:"Nixie One";font-style:normal;f
     <meta property="og:title" content="Rafael Meza" />
     <meta
       property="og:description"
-      content="Senior full-stack engineer. I build software that makes complex processes simple, from architecture to interface. Cadia (cadia.cc), a medical imaging platform, is a recent example."
+      content="Senior full-stack engineer. I build software that makes complex processes simple, from architecture to interface. Cadia.cc, a medical imaging platform, is a recent example."
     />
     <meta property="og:image" content="https://www.rafaelmeza.dev/rafael.png" />
     <title>
@@ -78,9 +78,12 @@ const nixieOneFontFace = `@font-face{font-family:"Nixie One";font-style:normal;f
     <slot />
 
     <script is:inline>
-      // Back/forward cache restores the page with the exit fade applied.
+      // Back/forward cache restores the page as it was left, skipping the entrance
+      // animations. Reload so Back/Forward enter the same way as a link click.
       window.addEventListener("pageshow", (event) => {
-        if (event.persisted) document.body.classList.remove("opacity-0");
+        if (!event.persisted) return;
+        document.body.style.opacity = "0";
+        window.location.reload();
       });
 
       document.addEventListener("astro:page-load", () => {
