@@ -44,7 +44,7 @@ const titleVw = (letterCount <= 10 ? 13 : 120 / letterCount).toFixed(2);
         words.map((word: string) => (
           <div class="flex space-x-1">
             {word.split("").map((letter: string) => (
-              <span class="opacity-0 block translate-y-96 transition-all duration-700 ease-in-out -ml-[2px] md:-ml-1">
+              <span class="title-letter opacity-0 block translate-y-96 transition-all duration-700 ease-in-out -ml-[2px] md:-ml-1">
                 {letter}
               </span>
             ))}
@@ -76,6 +76,29 @@ const titleVw = (letterCount <= 10 ? 13 : 120 / letterCount).toFixed(2);
 </div>
 
 <style>
+  /* Title letters: a short rise with a soft focus-in, slowing at the end.
+     The scripts still swap translate-y-96 / -translate-y-96 / !translate-y-0;
+     here those classes only travel 0.6em for these letters. */
+  .title-letter {
+    filter: blur(6px);
+    transition-duration: 1100ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .title-letter.translate-y-96 {
+    --tw-translate-y: 0.6em;
+  }
+  .title-letter.-translate-y-96 {
+    --tw-translate-y: -0.6em;
+  }
+  .title-letter.\!opacity-100 {
+    filter: blur(0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .title-letter {
+      filter: none;
+      transition-duration: 0ms;
+    }
+  }
   @keyframes scroll-hint {
     0%, 100% { transform: translate(-50%, 0); }
     50% { transform: translate(-50%, 8px); }
