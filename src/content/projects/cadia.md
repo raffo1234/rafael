@@ -6,7 +6,7 @@ order: 13
 image: "../../assets/portfolio/cadia.png"
 imageAlt: "Cadia (2026), cloud PACS for radiology centers, by Rafael Meza"
 stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL", "Cornerstone.js", "Object storage"]
-link: "https://cadia.pe/"
+link: "https://cadia.cc/"
 focus: "Architecture: Next.js, PostgreSQL, Cornerstone.js, object storage"
 ---
 
