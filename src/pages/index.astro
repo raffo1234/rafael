@@ -1,4 +1,5 @@
 ---
+import Arrow from "../components/Arrow.astro";
 export const prerender = true;
 import Logo from "../components/Logo.astro";
 import MenuAndTitle from "../components/MenuAndTitle.astro";
@@ -23,5 +24,49 @@ const personJsonLd = {
   <MenuAndTitle
     title="Rafael Meza"
     description="Senior full-stack engineer. I build software that makes complex processes simple, from architecture to interface. Cadia.cc, a medical imaging platform, is a recent example."
-  />
+  >
+    <!-- Hidden way into the work: the arrow waits at the bottom; on hover or focus
+         "Portfolio" rises in beside it. The whole area is the link. -->
+    <a
+      slot="hero-bottom"
+      href="/portfolio"
+      class="portfolio-dock group absolute bottom-0 left-1/2 -translate-x-1/2 w-80 max-w-full h-28 flex items-end justify-center pb-8 text-green-800 focus-visible:outline-none"
+    >
+      <span class="relative flex items-center gap-4">
+        <span class="dock-label absolute right-full bottom-0 mr-4 whitespace-nowrap font-cinzel text-base leading-8 tracking-[0.3em] opacity-0 translate-y-3 transition-all duration-500 ease-out group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0">
+          Portfolio
+        </span>
+        <span aria-hidden="true" class="block opacity-70 transition-all duration-500 ease-out group-hover:opacity-100 group-hover:translate-x-2 group-focus-visible:opacity-100 group-focus-visible:translate-x-2">
+          <Arrow />
+        </span>
+      </span>
+    </a>
+  </MenuAndTitle>
 </Layout>
+
+<style>
+  /* Appears after the title has risen in. */
+  @keyframes dock-in {
+    from { opacity: 0; }
+  }
+  .portfolio-dock {
+    animation: dock-in 1s ease-out 2.2s backwards;
+  }
+  /* Touch screens have no hover: keep the label visible. */
+  @media (hover: none) {
+    .dock-label {
+      position: static;
+      margin: 0;
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .portfolio-dock {
+      animation: none;
+    }
+    .dock-label {
+      transition: none;
+    }
+  }
+</style>

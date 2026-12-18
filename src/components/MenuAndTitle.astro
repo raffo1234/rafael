@@ -1,4 +1,5 @@
 ---
+import Arrow from "./Arrow.astro";
 import Navigation from "./Navigation.astro";
 
 // scrollHint: shorter hero plus a cue, for pages with content below the title.
@@ -27,6 +28,8 @@ const titleVw = (letterCount <= 10 ? 13 : 120 / letterCount).toFixed(2);
   class:list={[
     "relative p-6 w-full flex justify-center items-center",
     scrollHint ? "min-h-[60svh]" : "min-h-lvh",
+    // Room for the link docked at the bottom, so the description never reaches it.
+    Astro.slots.has("hero-bottom") && "pb-32",
   ]}
 >
   <div class="w-full min-w-0">
@@ -51,7 +54,7 @@ const titleVw = (letterCount <= 10 ? 13 : 120 / letterCount).toFixed(2);
     </h1>
     {
       description ? (
-        <p class="text-center text-2xl max-w-lg mx-auto mt-4 text-gray-800 font-nixie-one leading-relaxed">
+        <p class="text-center text-balance max-w-4xl mx-auto mt-4 font-cormorant font-light text-xl md:text-2xl lg:text-[1.75rem] leading-snug text-neutral-800">
           {description}
         </p>
       ) : null
@@ -65,12 +68,11 @@ const titleVw = (letterCount <= 10 ? 13 : 120 / letterCount).toFixed(2);
         aria-label="Scroll to content"
         class="scroll-hint absolute bottom-4 left-1/2 -translate-x-1/2 p-3 text-green-800 opacity-70 hover:opacity-100 transition-opacity"
       >
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 4v15M6 13l6 6 6-6" />
-        </svg>
+        <Arrow direction="down" />
       </button>
     ) : null
   }
+  <slot name="hero-bottom" />
 </div>
 
 <style>

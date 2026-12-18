@@ -3,6 +3,7 @@ import "@fontsource-variable/cinzel";
 import "@fontsource-variable/cormorant-garamond/wght.css";
 import cinzelLatin from "@fontsource-variable/cinzel/files/cinzel-latin-wght-normal.woff2?url";
 import nixieOneLatin from "@fontsource/nixie-one/files/nixie-one-latin-400-normal.woff2?url";
+import cormorantLatin from "@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2?url";
 
 const { pageTitle, description, ogType = "website", ogImage = "/og.jpg", ogImageAlt } = Astro.props;
 const defaultDescription =
@@ -19,9 +20,8 @@ const ogImageUrl = new URL(ogImage, "https://www.rafaelmeza.dev").href;
 const metaDescription = description ?? defaultDescription;
 const socialDescription = description ?? defaultOgDescription;
 
-// Body copy font with font-display: optional: when the preload arrives in time the
-// first frame already uses it, so the paragraph (the LCP element) is not repainted.
-const nixieOneFontFace = `@font-face{font-family:"Nixie One";font-style:normal;font-weight:400;font-display:optional;src:url(${nixieOneLatin}) format("woff2")}`;
+// Nixie One is only used on About now: no preload, swap in when it arrives.
+const nixieOneFontFace = `@font-face{font-family:"Nixie One";font-style:normal;font-weight:400;font-display:swap;src:url(${nixieOneLatin}) format("woff2")}`;
 ---
 
 <!doctype html>
@@ -29,7 +29,7 @@ const nixieOneFontFace = `@font-face{font-family:"Nixie One";font-style:normal;f
   <head>
     <meta charset="UTF-8" />
     <link rel="preload" href={cinzelLatin} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={nixieOneLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={cormorantLatin} as="font" type="font/woff2" crossorigin />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

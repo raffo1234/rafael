@@ -14,6 +14,8 @@ import sitemap from "@astrojs/sitemap";
 export default defineConfig({
   site: "https://www.rafaelmeza.dev",
   output: "server",
+  // The dev toolbar sits over the home page's bottom link; keep it off.
+  devToolbar: { enabled: false },
   integrations: [
     tailwind(),
     icon(),

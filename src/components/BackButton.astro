@@ -1,5 +1,5 @@
 ---
-import { Icon } from "astro-icon/components";
+import Arrow from "./Arrow.astro";
 
 const { href } = Astro.props;
 ---
@@ -10,7 +10,7 @@ const { href } = Astro.props;
   id="close-button-js"
   class="p-4 opacity-0 z-50 transition-all hover:-translate-x-2 duration-700 absolute flex items-center justify-center top-6 right-6"
 >
-  <Icon name="material-symbols-light:arrow-back-rounded" size="64" />
+  <Arrow direction="left" size={64} />
 </a>
 
 <script is:inline>
