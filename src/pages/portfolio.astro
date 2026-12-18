@@ -29,6 +29,7 @@ const images = [
     src: rafael,
     year: 2025,
     alt: "Rafael Meza",
+    imageAlt: "rafaelmeza.dev, Rafael Meza portfolio site (2025)",
     focus: "Focus on: AstroJS, Supabase, TailwindCSS, Typescript, GSAP, React",
     href: "https://github.com/raffo1234/rafael",
     buttonText: "View on Github",
@@ -106,14 +107,14 @@ const images = [
 ---
 
 <Logo />
-<Layout pageTitle="Projects">
-  <MenuAndTitle title="Portfolio" />
+<Layout pageTitle="Portfolio">
+  <MenuAndTitle title="Portfolio" scrollHint />
   <section
     id="smooth-wrapper"
     class="w-full projects overflow-hidden min-h-lvh p-4 md:p-6 flex flex-col lg:block"
   >
     {
-      images.map(({ src, focus, alt, href, year, buttonText }, index) => {
+      images.map(({ src, focus, alt, imageAlt, href, year, buttonText }, index) => {
         return (
           <article
             class={`w-full h-lvh project project${index + 1} flex flex-col md:flex-row relative`}
@@ -121,7 +122,7 @@ const images = [
             <Image
               src={src}
               class={`project-image  project-${index}-image ${index === 0 ? "!opacity-100" : ""} w-[80%] md:w-1/2 max-w-full md:aspect-square transition-all ease-in-out duration-700 object-contain mx-auto`}
-              alt={`${alt} - Rafael Meza | Portfolio`}
+              alt={imageAlt ?? `${alt} (${year}), web project by Rafael Meza`}
             />
             <div
               class={`relative project-info project-${index}-info md:opacity-0 transition-all duration-700 ease-in-out w-full md:w-0 relative md:h-full flex items-center`}
@@ -144,7 +145,7 @@ const images = [
                 {href ? (
                   <a
                     target="_blank"
-                    title="Portfolio - View Online - Rafael Meza"
+                    title={`${buttonText}: ${alt}`}
                     rel="noopener noreferrer"
                     href={href}
                     class="font-cinzel group mt-12 inline-block"

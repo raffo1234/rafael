@@ -5,6 +5,12 @@ import nixieOneLatin from "@fontsource/nixie-one/files/nixie-one-latin-400-norma
 
 const { pageTitle } = Astro.props;
 
+const siteTitle = "Rafael Meza, Senior Full-Stack Engineer";
+const fullTitle = pageTitle ? `${pageTitle} | ${siteTitle}` : siteTitle;
+// Without the trailing slash, matching the site links (/contact, not /contact/).
+const canonicalPath = Astro.url.pathname.replace(/(.)\/$/, "$1");
+const canonicalUrl = new URL(canonicalPath, "https://www.rafaelmeza.dev").href;
+
 // Body copy font with font-display: optional: when the preload arrives in time the
 // first frame already uses it, so the paragraph (the LCP element) is not repainted.
 const nixieOneFontFace = `@font-face{font-family:"Nixie One";font-style:normal;font-weight:400;font-display:optional;src:url(${nixieOneLatin}) format("woff2")}`;
@@ -31,21 +37,18 @@ const nixieOneFontFace = `@font-face{font-family:"Nixie One";font-style:normal;f
     />
     <meta
       name="description"
-      content="Rafael Meza - Software Engineer specializing in ReactJS. Building modern, scalable, and efficient web applications. Turn your ideas into reality with custom tech solutions. Expert in front-end development and JavaScript frameworks."
+      content="Rafael Meza is a senior full-stack engineer in Lima, Peru. He builds software that makes complex processes simple, from architecture to interface, like Cadia.cc."
     />
     <meta name="robots" content="index, follow " />
-    <link rel="canonical" href="https://www.rafaelmeza.dev/" />
-    <meta property="og:title" content="Rafael Meza" />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={fullTitle} />
     <meta
       property="og:description"
       content="Senior full-stack engineer. I build software that makes complex processes simple, from architecture to interface. Cadia.cc, a medical imaging platform, is a recent example."
     />
     <meta property="og:image" content="https://www.rafaelmeza.dev/rafael.png" />
-    <title>
-      {pageTitle}
-      {pageTitle ? " | " : ""}
-      Rafael Meza | Software Engineer
-    </title>
+    <title>{fullTitle}</title>
     <script is:inline>
       // Navigation is full-page (see the link handler below), so the client router
       // is not loaded. Fire the event the page scripts listen for once the DOM is parsed.

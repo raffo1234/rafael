@@ -15,15 +15,15 @@ import goldenpalace from "../assets/portfolio/goldenpalace.png";
 import Container from "../components/Container.astro";
 
 const images = [
-  cancino,
-  tiger,
-  renta2014,
-  travelmax,
-  yachay,
-  grupon,
-  laive,
-  yachayDashboard,
-  goldenpalace,
+  { src: cancino, name: "Cancino" },
+  { src: tiger, name: "Tiger" },
+  { src: renta2014, name: "SUNAT Renta 2014" },
+  { src: travelmax, name: "TravelMax" },
+  { src: yachay, name: "Yachay" },
+  { src: grupon, name: "Grupon" },
+  { src: laive, name: "Laive" },
+  { src: yachayDashboard, name: "Yachay Dashboard" },
+  { src: goldenpalace, name: "Golden Palace" },
 ];
 ---
 
@@ -39,6 +39,7 @@ const images = [
       >
         <a
           href="/"
+          title="Back to home"
           id="close-button-js"
           class="opacity-0 translate-y-2 transition duration-700 w-[62px] flex items-center justify-center h-[62px] absolute rounded-full top-[30px] z-20 right-[30px] bg-purple"
         >
@@ -49,12 +50,12 @@ const images = [
           />
         </a>
         {
-          images.map((image, index) => {
+          images.map(({ src, name }, index) => {
             return (
               <Image
-                src={image}
+                src={src}
                 class={`${index === 0 ? "!opacity-100" : ""}  slide-js opacity-0 transition-opacity ease-in-out duration-1000 absolute left-1/2 -translate-x-1/2 -translate-y-1/2 top-1/2 object-contain w-[95%] h-[95%]`}
-                alt="Rafael Meza | Portfolio"
+                alt={`${name}, web project by Rafael Meza`}
               />
             );
           })
