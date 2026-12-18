@@ -13,6 +13,9 @@ export default defineConfig({
   output: "server",
   integrations: [tailwind(), icon(), react()],
   adapter: vercel(),
+  build: {
+    inlineStylesheets: "always",
+  },
   env: {
     schema: {
       SUPABASE_URL: envField.string({

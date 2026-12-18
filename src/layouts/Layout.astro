@@ -1,20 +1,21 @@
 ---
-import "@fontsource/quicksand";
-import "@fontsource/raleway";
-import "@fontsource/lobster";
-import "@fontsource/bebas-neue";
 import "@fontsource-variable/cinzel";
-import "@fontsource/nixie-one";
-import "@fontsource-variable/inter";
-import { ClientRouter } from "astro:transitions";
+import cinzelLatin from "@fontsource-variable/cinzel/files/cinzel-latin-wght-normal.woff2?url";
+import nixieOneLatin from "@fontsource/nixie-one/files/nixie-one-latin-400-normal.woff2?url";
 
 const { pageTitle } = Astro.props;
+
+// Body copy font with font-display: optional: when the preload arrives in time the
+// first frame already uses it, so the paragraph (the LCP element) is not repainted.
+const nixieOneFontFace = `@font-face{font-family:"Nixie One";font-style:normal;font-weight:400;font-display:optional;src:url(${nixieOneLatin}) format("woff2")}`;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <link rel="preload" href={cinzelLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={nixieOneLatin} as="font" type="font/woff2" crossorigin />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -45,21 +46,44 @@ const { pageTitle } = Astro.props;
       {pageTitle ? " | " : ""}
       Rafael Meza | Software Engineer
     </title>
-    <ClientRouter />
+    <script is:inline>
+      // Navigation is full-page (see the link handler below), so the client router
+      // is not loaded. Fire the event the page scripts listen for once the DOM is parsed.
+      document.addEventListener("DOMContentLoaded", () =>
+        document.dispatchEvent(new Event("astro:page-load"))
+      );
+    </script>
+    <style is:inline set:html={nixieOneFontFace} />
+    <style is:global>
+      /* Fade in with CSS so the page paints without waiting for JS. */
+      @keyframes page-enter {
+        from {
+          opacity: 0.01;
+        }
+      }
+      .page-enter {
+        animation: page-enter 0.7s ease-in-out backwards;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .page-enter {
+          animation: none;
+        }
+      }
+    </style>
   </head>
   <body
     id="app"
-    class="opacity-0 bg-[#FEF8DD] transition-opacity duration-700 ease-in-out"
+    class="page-enter bg-[#FEF8DD] transition-opacity duration-700 ease-in-out"
   >
     <slot />
 
     <script is:inline>
-      document.addEventListener("astro:page-load", () => {
-        const app = document.getElementById("app");
-        if (app) {
-          app.classList.remove("opacity-0");
-        }
+      // Back/forward cache restores the page with the exit fade applied.
+      window.addEventListener("pageshow", (event) => {
+        if (event.persisted) document.body.classList.remove("opacity-0");
+      });
 
+      document.addEventListener("astro:page-load", () => {
         document.querySelectorAll("a").forEach((link) => {
           link.addEventListener("click", (event) => {
             if (event.currentTarget.getAttribute("target") !== "_blank") {
