@@ -21,8 +21,10 @@ const images = projects.map(({ id, data }) => ({
 }));
 ---
 
-<Logo />
-<Layout pageTitle="Portfolio">
+<Layout pageTitle="Portfolio"
+  description="Projects by Rafael Meza, senior full-stack engineer: from Cadia, a cloud PACS for radiology, to web platforms built since 2014."
+>
+  <Logo />
   <MenuAndTitle title="Portfolio" scrollHint />
   <section
     id="smooth-wrapper"
@@ -43,6 +45,10 @@ const images = projects.map(({ id, data }) => ({
                 <Image
                   src={src}
                   class="project-image w-full md:aspect-square object-contain md:object-right"
+                  widths={[480, 800, 1200, 1600]}
+                  sizes="(min-width: 768px) 55vw, 80vw"
+                  loading={index === 0 ? "eager" : "lazy"}
+                  fetchpriority={index === 0 ? "high" : "auto"}
                   alt={imageAlt ?? `${alt} (${year}), web project by Rafael Meza`}
                 />
               </a>

@@ -23,6 +23,8 @@ const { title, description, year, image, imageAlt, stack, focus, link } = projec
 const { Content } = await render(project);
 
 const site = "https://www.rafaelmeza.dev";
+// Share card built by ./[slug]/og.jpg.ts.
+const ogImage = `/work/${project.id}/og.jpg`;
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "CreativeWork",
@@ -30,7 +32,7 @@ const jsonLd = {
   description,
   dateCreated: String(year),
   url: `${site}/work/${project.id}`,
-  image: new URL(image.src, site).href,
+  image: new URL(ogImage, site).href,
   keywords: stack.join(", "),
   ...(link && { sameAs: link }),
   author: {
@@ -42,7 +44,13 @@ const jsonLd = {
 };
 ---
 
-<Layout pageTitle={title} description={description} ogType="article">
+<Layout
+  pageTitle={title}
+  description={description}
+  ogType="article"
+  ogImage={ogImage}
+  ogImageAlt={imageAlt ?? `${title} (${year}), web project by Rafael Meza`}
+>
   <Logo />
   <script
     type="application/ld+json"
@@ -56,7 +64,10 @@ const jsonLd = {
       src={image}
       alt={imageAlt ?? `${title} (${year}), web project by Rafael Meza`}
       class="w-full max-w-4xl mx-auto h-auto"
+      widths={[480, 800, 1200, 1792]}
+      sizes="(min-width: 960px) 896px, calc(100vw - 48px)"
       loading="eager"
+      fetchpriority="high"
     />
 
     <div class="max-w-2xl mx-auto mt-16">

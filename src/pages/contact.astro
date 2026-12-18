@@ -8,8 +8,10 @@ import MenuAndTitle from "../components/MenuAndTitle.astro";
 import Logo from "../components/Logo.astro";
 ---
 
-<Logo />
-<Layout pageTitle="Contact">
+<Layout pageTitle="Contact"
+  description="Contact Rafael Meza, senior full-stack engineer in Lima, Peru, by email, GitHub or WhatsApp."
+>
+  <Logo />
   <MenuAndTitle title="Contact" scrollHint />
   <div
     transition:name="contact"
@@ -39,6 +41,10 @@ import Logo from "../components/Logo.astro";
           <Image
             src={me}
             class="absolute object-cover object-top w-full h-full"
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            loading="eager"
+            fetchpriority="high"
             alt="Rafael Meza, senior full-stack engineer, available for new projects"
           />
           <p

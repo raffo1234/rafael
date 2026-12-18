@@ -12,6 +12,7 @@
     "@ant-design/v5-patch-for-react-19": "^1.0.3",
     "@astrojs/db": "^0.14.8",
     "@astrojs/react": "^4.2.2",
+    "@astrojs/sitemap": "^3.7.8",
     "@astrojs/tailwind": "^5.1.4",
     "@astrojs/vercel": "^9.0.5",
     "@emotion/react": "^11.14.0",
@@ -39,6 +40,7 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-hook-form": "^7.54.2",
+    "sharp": "^0.33.5",
     "swr": "^2.3.3",
     "tailwindcss": "^3.4.17"
   },

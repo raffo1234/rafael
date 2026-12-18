@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /users
+Disallow: /projects
+Disallow: /api
+
+Sitemap: https://www.rafaelmeza.dev/sitemap-index.xml
