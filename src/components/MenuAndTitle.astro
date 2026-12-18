@@ -1,7 +1,8 @@
 ---
 import Navigation from "./Navigation.astro";
 
-const { title, description } = Astro.props;
+// scrollHint: shorter hero plus a cue, for pages with content below the title.
+const { title, description, scrollHint = false } = Astro.props;
 const words = title.split(" ");
 ---
 
@@ -18,7 +19,12 @@ const words = title.split(" ");
   ></span>
 </button>
 <Navigation />
-<div class="p-6 w-full min-h-lvh flex justify-center items-center">
+<div
+  class:list={[
+    "relative p-6 w-full flex justify-center items-center",
+    scrollHint ? "min-h-[70svh]" : "min-h-lvh",
+  ]}
+>
   <div class="w-full min-w-0">
     <h1
       id="title-js"
@@ -47,7 +53,36 @@ const words = title.split(" ");
       ) : null
     }
   </div>
+  {
+    scrollHint ? (
+      <button
+        id="scroll-hint-js"
+        type="button"
+        aria-label="Scroll to content"
+        class="scroll-hint absolute bottom-4 left-1/2 -translate-x-1/2 p-3 text-green-800 opacity-70 hover:opacity-100 transition-opacity"
+      >
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 4v15M6 13l6 6 6-6" />
+        </svg>
+      </button>
+    ) : null
+  }
 </div>
+
+<style>
+  @keyframes scroll-hint {
+    0%, 100% { transform: translate(-50%, 0); }
+    50% { transform: translate(-50%, 8px); }
+  }
+  .scroll-hint {
+    animation: scroll-hint 1.8s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-hint {
+      animation: none;
+    }
+  }
+</style>
 
 <script is:inline>
   document.addEventListener("astro:page-load", () => {
@@ -63,6 +98,14 @@ const words = title.split(" ");
         setTimeout(() => {
           letter.classList.add(...classes);
         }, index * 85);
+      });
+    }
+
+    const scrollHint = document.getElementById("scroll-hint-js");
+    if (scrollHint) {
+      scrollHint.addEventListener("click", () => {
+        const hero = scrollHint.parentElement;
+        window.scrollTo({ top: hero.offsetTop + hero.offsetHeight, behavior: "smooth" });
       });
     }
 
