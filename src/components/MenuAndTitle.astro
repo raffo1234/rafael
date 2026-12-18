@@ -117,6 +117,14 @@ const titleVw = (letterCount <= 10 ? 13 : 120 / letterCount).toFixed(2);
 
     const menuButton = document.getElementById("menu-button-js");
     if (menuButton) {
+      // Esc closes an open menu through the same path as the button, so it gets
+      // the same exit animation.
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && menuButton.classList.contains("active")) {
+          menuButton.click();
+        }
+      });
+
       menuButton.addEventListener("click", () => {
         const menu = document.getElementById("menu-js");
         const lines = menuButton.querySelectorAll("span");

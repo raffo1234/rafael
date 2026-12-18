@@ -1,4 +1,6 @@
 ---
+import Arrow from "./Arrow.astro";
+
 const options = [
   {
     id: "option-portfolio",
@@ -28,7 +30,7 @@ const options = [
         <li class="w-full">
           <a
             href={href}
-            class="hover:translate-x-6 transition-all duration-500 ease-in-out w-full overflow-hidden flex space-x-1 justify-center text-yellow-100 items-center"
+            class="group hover:translate-x-6 focus-visible:translate-x-6 transition-all duration-500 ease-in-out w-full overflow-hidden flex space-x-1 justify-center text-yellow-100 items-center focus-visible:outline-none"
           >
             <span class="flex w-full" id={id}>
               {text.split("").map((letter: string) => (
@@ -36,6 +38,10 @@ const options = [
                   {letter}
                 </span>
               ))}
+              {/* Rises in with the letters (the menu script animates every span here). */}
+              <span class="opacity-0 block self-center ml-[0.2em] translate-y-96 transition-all ease-in-out duration-700">
+                <Arrow class="w-[0.55em] h-[0.55em] transition-transform duration-500 ease-out group-hover:translate-x-[0.12em] group-focus-visible:translate-x-[0.12em]" />
+              </span>
             </span>
           </a>
         </li>
