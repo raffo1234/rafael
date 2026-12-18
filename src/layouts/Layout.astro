@@ -25,7 +25,7 @@ const nixieOneFontFace = `@font-face{font-family:"Nixie One";font-style:normal;f
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class="bg-[#FEF8DD]">
   <head>
     <meta charset="UTF-8" />
     <link rel="preload" href={cinzelLatin} as="font" type="font/woff2" crossorigin />
@@ -97,17 +97,36 @@ const nixieOneFontFace = `@font-face{font-family:"Nixie One";font-style:normal;f
       });
 
       document.addEventListener("astro:page-load", () => {
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
         document.querySelectorAll("a").forEach((link) => {
           link.addEventListener("click", (event) => {
-            if (event.currentTarget.getAttribute("target") !== "_blank") {
-              event.preventDefault();
-              const path = event.currentTarget.getAttribute("href");
+            if (event.currentTarget.getAttribute("target") === "_blank") return;
+            event.preventDefault();
+            const path = event.currentTarget.getAttribute("href");
+            const url = new URL(path, window.location.href);
 
-              document.body.classList.add("opacity-0");
-              setTimeout(() => {
-                window.location.href = path;
-              }, 700);
+            // Already here (the logo on the home page): go to the top instead of reloading.
+            if (url.pathname === window.location.pathname && !url.hash) {
+              window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+              return;
             }
+
+            // Exit like opening the menu: the title letters rise out, then the page
+            // fades to the cream background and the next page's title rises in.
+            const letters = reduceMotion ? [] : document.querySelectorAll("h1 span");
+            letters.forEach((letter, index) => {
+              setTimeout(() => {
+                letter.classList.remove("!opacity-100", "!translate-y-0", "translate-y-96");
+                letter.classList.add("-translate-y-96");
+              }, index * 40);
+            });
+            const exitDelay = letters.length ? 250 : 0;
+
+            setTimeout(() => document.body.classList.add("opacity-0"), exitDelay);
+            setTimeout(() => {
+              window.location.href = path;
+            }, exitDelay + 700);
           });
         });
       });
