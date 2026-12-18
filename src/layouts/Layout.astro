@@ -1,9 +1,14 @@
 ---
 import "@fontsource-variable/cinzel";
+import "@fontsource-variable/cormorant-garamond/wght.css";
 import cinzelLatin from "@fontsource-variable/cinzel/files/cinzel-latin-wght-normal.woff2?url";
 import nixieOneLatin from "@fontsource/nixie-one/files/nixie-one-latin-400-normal.woff2?url";
 
-const { pageTitle } = Astro.props;
+const { pageTitle, description, ogType = "website" } = Astro.props;
+const defaultDescription =
+  "Rafael Meza is a senior full-stack engineer in Lima, Peru. He builds software that makes complex processes simple, from architecture to interface, like Cadia.cc.";
+const defaultOgDescription =
+  "Senior full-stack engineer. I build software that makes complex processes simple, from architecture to interface. Cadia.cc, a medical imaging platform, is a recent example.";
 
 const siteTitle = "Rafael Meza, Senior Full-Stack Engineer";
 const fullTitle = pageTitle ? `${pageTitle} | ${siteTitle}` : siteTitle;
@@ -37,15 +42,16 @@ const nixieOneFontFace = `@font-face{font-family:"Nixie One";font-style:normal;f
     />
     <meta
       name="description"
-      content="Rafael Meza is a senior full-stack engineer in Lima, Peru. He builds software that makes complex processes simple, from architecture to interface, like Cadia.cc."
+      content={description ?? defaultDescription}
     />
     <meta name="robots" content="index, follow " />
     <link rel="canonical" href={canonicalUrl} />
     <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:type" content={ogType} />
     <meta property="og:title" content={fullTitle} />
     <meta
       property="og:description"
-      content="Senior full-stack engineer. I build software that makes complex processes simple, from architecture to interface. Cadia.cc, a medical imaging platform, is a recent example."
+      content={description ?? defaultOgDescription}
     />
     <meta property="og:image" content="https://www.rafaelmeza.dev/rafael.png" />
     <title>{fullTitle}</title>

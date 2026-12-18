@@ -11,6 +11,7 @@ export default {
       lobster: ["Lobster", "sans-serif"],
       "nixie-one": ["Nixie One", "sans-serif"],
       inter: ["Inter Variable", "sans-serif"],
+      cormorant: ["Cormorant Garamond Variable", "serif"],
     },
     extend: {
       animation: {

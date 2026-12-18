@@ -612,6 +612,11 @@
   resolved "https://registry.npmjs.org/@fontsource-variable/cinzel/-/cinzel-5.2.5.tgz"
   integrity sha512-h3IcwaWgbCeylbOMRYUmqrEGK2jluuY0VSqFsg3vzt2DKcyBDPcirkNegho1H+qfboEZnkJo0sjfQ+URIHdaVw==
 
+"@fontsource-variable/cormorant-garamond@^5.3.1":
+  version "5.3.1"
+  resolved "https://registry.npmjs.org/@fontsource-variable/cormorant-garamond/-/cormorant-garamond-5.3.1.tgz"
+  integrity sha512-mcwrbdrss8zp9pRnunmOWJfzKG5ePN2HCkpe+TWYXT5vGx036wfUskaZn/DNQbqzU/9JLWC2J/3xNSsZNGUFeQ==
+
 "@fontsource-variable/inter@^5.2.5":
   version "5.3.2"
   resolved "https://registry.npmjs.org/@fontsource-variable/inter/-/inter-5.3.2.tgz"
