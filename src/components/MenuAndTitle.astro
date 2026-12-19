@@ -27,7 +27,8 @@ const titleVw = (letterCount <= 10 ? 13 : 120 / letterCount).toFixed(2);
 <div
   class:list={[
     "relative p-6 w-full flex justify-center items-center",
-    scrollHint ? "min-h-[60svh]" : "min-h-lvh",
+    // Full height; in portrait it fits the visible screen (browser bars shown).
+    scrollHint ? "min-h-[60svh]" : "min-h-lvh portrait:min-h-svh",
     // Room for the link docked at the bottom, so the description never reaches it.
     Astro.slots.has("hero-bottom") && "pb-32",
   ]}
