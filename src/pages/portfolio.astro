@@ -112,7 +112,12 @@ const images = projects.map(({ id, data }) => ({
 
   // Scroll-linked (scrubbed) motion. Everything is visible by default; with
   // reduced motion nothing is animated.
-  gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+  // On phones the image is small, so it travels more to read the same.
+  gsap.matchMedia().add(
+    { motion: "(prefers-reduced-motion: no-preference)", phone: "(max-width: 767px)" },
+    (context) => {
+    const { motion, phone } = context.conditions as { motion: boolean; phone: boolean };
+    if (!motion) return;
     document.querySelectorAll<HTMLElement>(".project").forEach((project) => {
       const image = project.querySelector(".project-image");
       const reveal = project.querySelectorAll(".project-reveal");
@@ -121,10 +126,10 @@ const images = projects.map(({ id, data }) => ({
       if (image) {
         gsap.fromTo(
           image,
-          { scale: 0.88, yPercent: 6 },
+          { scale: phone ? 0.75 : 0.88, yPercent: phone ? 15 : 6 },
           {
             scale: 1,
-            yPercent: -4,
+            yPercent: phone ? -10 : -4,
             ease: "none",
             scrollTrigger: { trigger: project, start: "top bottom", end: "bottom top", scrub: 0.6 },
           }
@@ -144,5 +149,6 @@ const images = projects.map(({ id, data }) => ({
         }
       );
     });
-  });
+    }
+  );
 </script>
