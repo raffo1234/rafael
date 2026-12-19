@@ -74,7 +74,7 @@ const jsonLd = {
     <Image
       src={image}
       alt={imageAlt ?? `${title} (${year}), web project by Rafael Meza`}
-      class="w-full max-w-4xl mx-auto h-auto"
+      class="work-image w-full max-w-4xl mx-auto h-auto will-change-transform"
       widths={[480, 800, 1200, 1792]}
       sizes="(min-width: 960px) 896px, calc(100vw - 48px)"
       loading="eager"
@@ -198,3 +198,27 @@ const jsonLd = {
     border-color: rgb(22 101 52 / 0.2);
   }
 </style>
+
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Same scroll-linked motion as the portfolio images: the mockup grows into
+  // place with a light parallax as you scroll. Off with reduced motion.
+  gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+    const image = document.querySelector(".work-image");
+    if (!image) return;
+    gsap.fromTo(
+      image,
+      { scale: 0.88, yPercent: 6 },
+      {
+        scale: 1,
+        yPercent: -4,
+        ease: "none",
+        scrollTrigger: { trigger: image, start: "top bottom", end: "bottom top", scrub: 0.6 },
+      }
+    );
+  });
+</script>
